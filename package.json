@@ -1,0 +1,21 @@
+{
+  "name": "ddd-micro-store",
+  "version": "1.0.0",
+  "description": "Portfolio e-commerce platform with microservices architecture",
+  "scripts": {
+    "dev:product": "cd services/product-service && npm run start:dev",
+    "dev:cart": "cd services/cart-service && npm run start:dev",
+    "dev:order": "cd services/order-service && npm run start:dev",
+    "dev:payment": "cd services/payment-service && npm run start:dev",
+    "dev:frontend": "cd frontend && npm run dev",
+    "dev:all": "npm-run-all --parallel dev:product dev:cart dev:order dev:payment dev:frontend",
+    "test:all": "npm-run-all --parallel test:product test:cart test:order test:payment",
+    "test:product": "cd services/product-service && npm test",
+    "test:cart": "cd services/cart-service && npm test",
+    "test:order": "cd services/order-service && npm test",
+    "test:payment": "cd services/payment-service && npm test"
+  },
+  "devDependencies": {
+    "npm-run-all": "^4.1.5"
+  }
+}
