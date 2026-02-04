@@ -1,0 +1,17 @@
+{
+  "name": "@ddd-micro-store/utils",
+  "version": "1.0.0",
+  "description": "Shared utilities (logger, config) for ddd-micro-store",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc"
+  },
+  "dependencies": {
+    "@nestjs/common": "^11.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^25.2.0",
+    "typescript": "^5.0.0"
+  }
+}
