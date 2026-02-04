@@ -1,0 +1,68 @@
+{
+  "root": true,
+  "ignorePatterns": ["**/*"],
+  "plugins": ["@eslint/js"],
+  "overrides": [
+    {
+      "files": ["*.ts", "*.tsx"],
+      "excludedFiles": ["dist", "node_modules"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["*/product-service/*", "*/cart-service/*", "*/order-service/*", "*/payment-service/*"],
+                "message": "Services cannot import from other services. Use shared libraries or API calls instead."
+              },
+              {
+                "group": ["frontend/*"],
+                "message": "Frontend cannot import from backend services directly. Use API calls instead."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["services/*/src/**/*.ts"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["@ddd-micro-store/types"],
+                "allowImportFromPackage": true
+              },
+              {
+                "group": ["@ddd-micro-store/jwt", "@ddd-micro-store/utils"],
+                "allowImportFromPackage": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["frontend/**/*.ts", "frontend/**/*.tsx"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["@ddd-micro-store/jwt", "@ddd-micro-store/utils"],
+                "message": "Frontend cannot import JWT or utils from backend. Use @ddd-micro-store/types only."
+              },
+              {
+                "group": ["@ddd-micro-store/types"],
+                "allowImportFromPackage": true
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

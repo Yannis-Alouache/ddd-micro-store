@@ -9,11 +9,15 @@
     "dev:payment": "cd services/payment-service && npm run start:dev",
     "dev:frontend": "cd frontend && npm run dev",
     "dev:all": "npm-run-all --parallel dev:product dev:cart dev:order dev:payment dev:frontend",
-    "test:all": "npm-run-all --parallel test:product test:cart test:order test:payment",
+    "test": "npm run test:shared",
+    "test:shared": "npm run test:shared:jwt",
+    "test:shared:jwt": "cd shared/jwt && npm test",
+    "test:services": "npm-run-all --parallel test:product test:cart test:order test:payment",
     "test:product": "cd services/product-service && npm test",
     "test:cart": "cd services/cart-service && npm test",
     "test:order": "cd services/order-service && npm test",
-    "test:payment": "cd services/payment-service && npm test"
+    "test:payment": "cd services/payment-service && npm test",
+    "test:all": "npm-run-all --parallel test:shared test:services"
   },
   "devDependencies": {
     "npm-run-all": "^4.1.5"

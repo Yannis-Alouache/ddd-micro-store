@@ -1,0 +1,13 @@
+{
+  "name": "@ddd-micro-store/types",
+  "version": "1.0.0",
+  "description": "Shared TypeScript types for ddd-micro-store",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc"
+  },
+  "devDependencies": {
+    "typescript": "^5.0.0"
+  }
+}
