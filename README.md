@@ -31,10 +31,51 @@ ddd-micro-store/
 ### Prerequisites
 - Node.js 22+
 - npm
+- Docker Desktop (running)
+- Docker Compose v2.0+
 
-### Setup
+### Infrastructure Setup (MongoDB & Kafka)
 
-1. Install dependencies:
+This project uses Docker Compose to run the infrastructure services needed for development.
+
+#### Starting Infrastructure
+
+1. **Ensure Docker Desktop is running**
+
+2. **Start infrastructure services:**
+   ```bash
+   docker-compose up -d
+   ```
+
+   This will start:
+   - MongoDB on port 27017
+   - Kafka on port 9092 (in KRaft mode - no Zookeeper needed)
+
+3. **Verify services are healthy:**
+   ```bash
+   docker-compose ps
+   ```
+   Both services should show as "Up" and "healthy"
+
+   **Note:** Kafka KRaft mode requires 30-60 seconds for initial startup. This is normal.
+
+4. **View logs:**
+   ```bash
+   docker-compose logs -f          # All services
+   docker-compose logs mongodb      # MongoDB only
+   docker-compose logs kafka       # Kafka only
+   ```
+
+#### Stopping Infrastructure
+
+```bash
+docker-compose down                # Stop containers
+docker-compose down -v             # Stop and remove volumes (clean reset)
+```
+
+### Application Setup
+
+1. **Install dependencies:**
    ```bash
    npm install
    cd services/product-service && npm install
@@ -44,12 +85,17 @@ ddd-micro-store/
    cd ../../frontend && npm install
    ```
 
-2. Run all services:
+2. **Start infrastructure first:**
+   ```bash
+   docker-compose up -d
+   ```
+
+3. **Run all services:**
    ```bash
    npm run dev:all
    ```
 
-3. Run individual service:
+4. **Run individual service:**
    ```bash
    npm run dev:product    # Product Service on port 3000
    npm run dev:cart      # Cart Service on port 3001
@@ -63,7 +109,3 @@ ddd-micro-store/
 - **Backend**: NestJS, TypeScript, MongoDB, Kafka
 - **Frontend**: Next.js 15, React, TailwindCSS, shadcn/ui
 - **Architecture**: Hexagonal, CQRS, Event-Driven, Saga
-
-## Status
-
-✅ Story 1.1: Initialize Project Structure with Microservices (COMPLETE)
